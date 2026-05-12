@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Process — Annette Karweck</title>
+<meta name="description" content="Einblicke in Atelier und Arbeitsweise von Annette Karweck."/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;800&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+  tailwind.config = {
+    darkMode: "class",
+    theme: { extend: {
+      colors: {
+        "surface-container": "#e7eefe","surface-container-low": "#f0f3ff","surface-container-lowest": "#ffffff",
+        "surface-bright": "#f9f9ff","surface": "#f9f9ff","surface-variant": "#dce2f3",
+        "background": "#f9f9ff","on-background": "#151c27","on-surface": "#151c27","on-surface-variant": "#5a4138",
+        "primary": "#a33900","primary-fixed-dim": "#ffb599","on-primary": "#ffffff",
+        "secondary": "#575e70","outline": "#8e7166","outline-variant": "#e2bfb2","accent": "#EA580C"
+      },
+      spacing: { "gutter": "32px","section-gap": "160px","section-padding": "80px","margin-safe": "5vw" },
+      maxWidth: { "container-max-width": "1440px" },
+      fontFamily: {
+        "body-md": ["Geist","sans-serif"],"body-lg": ["Geist","sans-serif"],"label-mono": ["JetBrains Mono","monospace"],
+        "display-xl": ["Geist","sans-serif"],"display-lg": ["Geist","sans-serif"],
+        "display-mobile": ["Geist","sans-serif"],"headline-md": ["Geist","sans-serif"]
+      },
+      fontSize: {
+        "body-md": ["16px",{lineHeight:"1.6",fontWeight:"400"}],
+        "body-lg": ["18px",{lineHeight:"1.6",letterSpacing:"-0.01em",fontWeight:"400"}],
+        "label-mono": ["12px",{lineHeight:"1.2",letterSpacing:"0.05em",fontWeight:"500"}],
+        "display-xl": ["120px",{lineHeight:"0.85",letterSpacing:"-0.06em",fontWeight:"800"}],
+        "display-lg": ["80px",{lineHeight:"0.9",letterSpacing:"-0.05em",fontWeight:"800"}],
+        "display-mobile": ["48px",{lineHeight:"0.95",letterSpacing:"-0.04em",fontWeight:"800"}],
+        "headline-md": ["32px",{lineHeight:"1.1",letterSpacing:"-0.02em",fontWeight:"600"}]
+      }
+    }}
+  }
+</script>
+<style>
+  .material-symbols-outlined { font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24; }
+  .auralis-link { position:relative; display:inline-block; z-index:1; }
+  .auralis-link::after { content:''; position:absolute; bottom:2px; left:0; width:100%; height:4px; background-color:#EA580C; z-index:-1; transition:height .2s ease; }
+  .auralis-link:hover::after { height:100%; }
+  .ghost-button { position:relative; overflow:hidden; transition:color .3s ease; }
+  .ghost-button::before { content:''; position:absolute; bottom:0; left:0; width:100%; height:0; background-color:#EA580C; z-index:-1; transition:height .3s ease; }
+  .ghost-button:hover { color:#fff !important; border-color:#EA580C !important; }
+  .ghost-button:hover::before { height:100%; }
+  .reveal-mask { overflow:hidden; }
+  .reveal-mask > * { transform:translateY(100%); animation:slideUp .8s cubic-bezier(.16,1,.3,1) forwards; }
+  @keyframes slideUp { to { transform:translateY(0); } }
+  .delay-1 > * { animation-delay:.1s; }
+  body { background-color:#fcfbf9; }
+  #mobile-menu { transform:translateX(100%); transition:transform .5s cubic-bezier(.16,1,.3,1); }
+  #mobile-menu.open { transform:translateX(0); }
+</style>
+</head>
+<body class="bg-background text-on-background antialiased selection:bg-accent selection:text-white min-h-screen flex flex-col">
+
+<nav class="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md">
+  <div class="flex justify-between items-center px-margin-safe py-6 max-w-container-max-width mx-auto">
+    <a class="font-headline-md text-headline-md font-bold text-on-background tracking-tighter hover:opacity-70 transition-all duration-200" href="index.html">Annette Karweck</a>
+    <div class="hidden md:flex items-center space-x-8">
+      <a class="font-label-mono text-label-mono uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors duration-300" href="index.html">Work</a>
+      <a class="font-label-mono text-label-mono uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors duration-300" href="malerei.html">Malerei</a>
+      <a class="font-label-mono text-label-mono uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors duration-300" href="skulpturen.html">Skulpturen</a>
+      <a class="font-label-mono text-label-mono uppercase tracking-widest text-primary font-bold border-b-2 border-primary" href="process.html">Process</a>
+      <a class="font-label-mono text-label-mono uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors duration-300" href="archiv.html">Archives</a>
+      <a class="font-label-mono text-label-mono uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors duration-300" href="kontakt.html">Contact</a>
+    </div>
+    <a href="kontakt.html" class="hidden md:inline-block px-6 py-2 border-2 border-on-background font-label-mono text-label-mono uppercase ghost-button">Inquire</a>
+    <button id="mobile-menu-btn" class="md:hidden text-on-background"><span class="material-symbols-outlined">menu</span></button>
+  </div>
+</nav>
+
+<div id="mobile-menu" class="fixed top-0 right-0 bottom-0 w-full sm:w-96 bg-background z-[60] md:hidden flex flex-col p-8">
+  <button id="mobile-menu-close" class="self-end text-on-background"><span class="material-symbols-outlined">close</span></button>
+  <div class="flex flex-col gap-6 mt-12">
+    <a class="font-headline-md text-headline-md text-on-background" href="index.html">Work</a>
+    <a class="font-headline-md text-headline-md text-on-background" href="malerei.html">Malerei</a>
+    <a class="font-headline-md text-headline-md text-on-background" href="skulpturen.html">Skulpturen</a>
+    <a class="font-headline-md text-headline-md text-primary" href="process.html">Process</a>
+    <a class="font-headline-md text-headline-md text-on-background" href="archiv.html">Archives</a>
+    <a class="font-headline-md text-headline-md text-on-background" href="kontakt.html">Contact</a>
+  </div>
+</div>
+
+<main class="flex-grow pt-[160px] pb-section-gap px-margin-safe max-w-container-max-width mx-auto w-full">
+
+  <header class="mb-section-gap grid grid-cols-4 md:grid-cols-12 gap-gutter">
+    <div class="col-span-4 md:col-span-10 md:col-start-2 reveal-mask">
+      <h1 class="font-display-xl text-display-mobile md:text-display-lg lg:text-display-xl text-on-background uppercase">Process</h1>
+    </div>
+    <div class="col-span-4 md:col-span-6 md:col-start-3 mt-8 reveal-mask delay-1">
+      <h2 class="font-headline-md text-headline-md text-on-surface-variant mb-6">Atelier &amp; Arbeitsweise</h2>
+      <p class="font-body-lg text-body-lg text-on-surface">
+        Jedes Werk beginnt mit einem <a class="auralis-link text-on-background font-semibold" href="#">Material­zustand</a> — nicht mit einer Idee. Der Prozess ist langsam, untersuchend, oft destruktiv. Was bleibt, ist das Notwendige.
+      </p>
+    </div>
+  </header>
+
+  <!-- Steps -->
+  <section class="grid grid-cols-4 md:grid-cols-12 gap-gutter gap-y-[120px]">
+
+    <article class="col-span-4 md:col-span-7 md:col-start-1">
+      <p class="font-label-mono text-label-mono uppercase text-secondary tracking-widest border-t-2 border-primary pt-4 w-12">01</p>
+      <h3 class="font-headline-md text-headline-md mt-4 text-on-background">Material­studie</h3>
+      <p class="font-body-lg text-body-lg text-on-surface-variant mt-6">
+        Ton, Pigment, Stahl, Wachs. Bevor eine Form entsteht, wird das Material in seinem Eigensinn beobachtet — Gewicht, Reaktion auf Hitze, Bruchverhalten, Patina. Das Atelier ist Werkstatt und Labor zugleich.
+      </p>
+    </article>
+
+    <div class="col-span-4 md:col-span-5 md:col-start-8 aspect-[4/5] overflow-hidden bg-surface-container">
+      <img alt="Atelierregal mit Pigmenten und Werkzeugen" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0u1cFVygpq7nWBWQBHiAPduoF2slAa26Fuxb_lAakow4yi4PIrIHS1HoNehdSAfovM5PGYi--ePgP40WEECMrS7MYk9LPaD3697NHdgMtGXe36e0kx5TUFHU6afZyWbOAus5OLjtot_7s6kRbZl-UCeejkjfhqFeklvGyxfJIZKIxxhOidGyLpU4KQFgHW0AVo1nXdbCjtArEp0rwPZw96ImM-5oSqTxMk88BVTYC0lM9Hb_mpd0Y0qdjChUMtsLd297-tZASaRw"/>
+    </div>
+
+    <div class="col-span-4 md:col-span-6 md:col-start-2 aspect-[4/3] overflow-hidden bg-surface-container">
+      <img alt="Detail eines Pinselzugs in Öl" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqOGpj6y1xjXXF9hDcvR3q1It2I3_uDYqnQn6zLC2wPetev7hmudZljuCAcSA2h8PBfy3Rnpraa2eiXGM2IzBoBKPyM24LDNY8m6GwD94GA4st46nVokHjhFEfDfWiXe-PQ7IIpkEfnBMnjH3Moh1ywgHMh_6ikPNLgzAEWoioqPutwBpdB7IozwDb9MvEFEyhJ5j_iyGPyxAQ7J5GhMuaHGJNN_VtCe9ZrEGRXne6CbnnZiQDkJLSjFApoGdooftZ4qcnOqmauPc"/>
+    </div>
+
+    <article class="col-span-4 md:col-span-4 md:col-start-9 self-center">
+      <p class="font-label-mono text-label-mono uppercase text-secondary tracking-widest border-t-2 border-primary pt-4 w-12">02</p>
+      <h3 class="font-headline-md text-headline-md mt-4 text-on-background">Geste &amp; Reduktion</h3>
+      <p class="font-body-lg text-body-lg text-on-surface-variant mt-6">
+        Der erste Auftrag ist offen, fast laut. Die folgenden Sitzungen sind Subtraktion: weglassen, übermalen, abschleifen. Bis nur das übrig bleibt, was den Raum hält.
+      </p>
+    </article>
+
+    <article class="col-span-4 md:col-span-7 md:col-start-1 self-center">
+      <p class="font-label-mono text-label-mono uppercase text-secondary tracking-widest border-t-2 border-primary pt-4 w-12">03</p>
+      <h3 class="font-headline-md text-headline-md mt-4 text-on-background">Patina &amp; Zeit</h3>
+      <p class="font-body-lg text-body-lg text-on-surface-variant mt-6">
+        Werke werden über Wochen, manchmal Monate begleitet. Stahl rostet, Ton schwindet, Pigment setzt sich. Diese Veränderungen sind keine Störung — sie sind Teil des Werks. Erst wenn die Materie zur Ruhe kommt, ist die Arbeit fertig.
+      </p>
+    </article>
+
+    <div class="col-span-4 md:col-span-5 md:col-start-8 aspect-square overflow-hidden bg-surface-container">
+      <img alt="Patina-Detail einer Stahlskulptur" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzwsL2k-EnHnNiQFRuSpQZF1Cha8ZFdk0yGKdXAYWTWp5aDmQp8Cr7F2NyCD7VwbN3JBuW8RKa0_otqBAX_-WARXIjI8gdi90CGmnX8NaeJ_9wjslJ7OlG_qeYZNEOP6dlvtqXPi9IGsu7wfrE24Udnt0BpreCYW8EIHalFUG_zVPIfGhcWkVnurwHYAStOqCW4BZX8GO29A63_xeU5OLF6psK3wy23EDz4G_aD5ixRD5RnFZ_d9BcGrTZHhxy6hh1hmQ9C6Czb48"/>
+    </div>
+
+  </section>
+
+  <!-- Quote -->
+  <section class="mt-section-gap grid grid-cols-4 md:grid-cols-12 gap-gutter">
+    <blockquote class="col-span-4 md:col-span-10 md:col-start-2">
+      <p class="font-display-lg text-display-mobile md:text-display-lg text-on-background uppercase tracking-tighter">
+        „Ich male nicht, was ich sehe. Ich warte, bis das Material <span class="auralis-link">zurück­spricht</span>."
+      </p>
+      <footer class="mt-8 font-label-mono text-label-mono uppercase tracking-widest text-on-surface-variant">— Annette Karweck, Atelierbuch 2023</footer>
+    </blockquote>
+  </section>
+
+</main>
+
+<footer class="w-full px-margin-safe py-section-padding bg-surface mt-auto border-t border-surface-variant">
+  <div class="max-w-container-max-width mx-auto flex flex-col md:flex-row justify-between items-start md:items-end gap-12">
+    <div>
+      <p class="font-body-md text-body-md text-primary max-w-sm">© 2024 Annette Karweck. Atelier Leipzig.</p>
+      <div class="mt-4 flex gap-4 text-on-surface-variant">
+        <a href="#" class="font-label-mono text-label-mono uppercase tracking-widest hover:text-accent transition-colors">Impressum</a>
+        <a href="#" class="font-label-mono text-label-mono uppercase tracking-widest hover:text-accent transition-colors">Datenschutz</a>
+      </div>
+    </div>
+    <div class="flex flex-col space-y-4 md:items-end">
+      <a class="font-label-mono text-label-mono uppercase tracking-widest text-on-surface-variant hover:text-accent transition-all duration-500 hover:tracking-[0.2em]" href="#">Instagram</a>
+      <a class="font-label-mono text-label-mono uppercase tracking-widest text-on-surface-variant hover:text-accent transition-all duration-500 hover:tracking-[0.2em]" href="#">Behance</a>
+      <a class="font-label-mono text-label-mono uppercase tracking-widest text-on-surface-variant hover:text-accent transition-all duration-500 hover:tracking-[0.2em]" href="#">LinkedIn</a>
+      <a class="font-label-mono text-label-mono uppercase tracking-widest text-on-surface-variant hover:text-accent transition-all duration-500 hover:tracking-[0.2em]" href="mailto:studio@annettekarweck.de">Email</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const btn=document.getElementById('mobile-menu-btn'),close=document.getElementById('mobile-menu-close'),menu=document.getElementById('mobile-menu');
+  btn?.addEventListener('click',()=>menu.classList.add('open'));
+  close?.addEventListener('click',()=>menu.classList.remove('open'));
+</script>
+</body>
+</html>
